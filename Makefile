@@ -30,3 +30,14 @@ dev: ## Up project in dev mode
 	$(NODE_IMAGE) \
 	$(SHELL) -c "cd app && yarn install && yarn dev -- --host"
 
+
+init: ## Run yarn install
+	$(DOCKER_RUN_NODE) \
+	$(NODE_IMAGE) \
+	$(SHELL) -c "cd app && yarn install"
+
+format: ## Run Prettier
+	$(DOCKER_RUN_NODE) \
+	$(NODE_IMAGE) \
+	$(SHELL) -c "cd app && yarn format"
+
